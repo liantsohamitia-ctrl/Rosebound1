@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>🎀 Rosebound 🎀</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* 🌸 FOND */
+
+        body {
+            font-family: Georgia, serif;
+            background-color: #fff7fa;
+            color: #641f38;
+            min-height: 100vh;
+
+            background-image: url("images/fond-livres.jpg");
+            background-repeat: repeat;
+            background-size: 250px;
+        }
+
+
+        /* 🎀 STICKERS */
+
+        .sticker {
+            position: fixed;
+            font-size: 30px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .one {
+            top: 15px;
+            left: 15px;
+        }
+
+        .two {
+            top: 15px;
+            right: 15px;
+        }
+
+        .three {
+            bottom: 15px;
+            left: 15px;
+        }
+
+        .four {
+            bottom: 15px;
+            right: 15px;
+        }
+
+
+        /* 🌸 HEADER */
+
+        header {
+            background: linear-gradient(
+                135deg,
+                #ffb6d5,
+                #f080b2,
+                #d95b91
+            );
+
+            text-align: center;
+            padding: 40px 20px;
+
+            border-bottom: 4px solid #e875a7;
+
+            box-shadow:
+                0 6px 20px rgba(180, 80, 130, 0.25);
+        }
+
+        header h1 {
+            font-size: 42px;
+            color: #ffffff;
+            margin-bottom: 8px;
+
+            text-shadow:
+                0 2px 5px rgba(120, 40, 80, 0.25);
+        }
+
+        header p {
+            font-size: 16px;
+            color: #fff0f6;
+        }
+
+
+        /* 💗 NAVIGATION */
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            gap: 12px;
+            flex-wrap: wrap;
+
+            padding: 18px;
+
+            background: #ffe5f0;
+
+            border-bottom: 2px solid #f3a0c2;
+        }
+
+        nav a {
+            text-decoration: none;
+
+            color: #a33d6a;
+            background: #ffffff;
+
+            padding: 10px 18px;
+
+            border-radius: 30px;
+
+            font-size: 14px;
+
+            border: 1px solid #f3b1cc;
+
+            box-shadow:
+                0 3px 8px rgba(180, 70, 120, 0.12);
+
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #f08ab5;
+            color: #ffffff;
+
+            transform: translateY(-3px);
+        }
+
+
+        /* 🌷 INTRO */
+
+        .intro {
+            text-align: center;
+            padding: 35px 20px 20px;
+        }
+
+        .intro h2 {
+            color: #a33d6a;
+
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #9b5c7c;
+        }
+
+
+        /* 🎀 TITRE */
+
+        .library-title {
+            max-width: 1100px;
+
+            margin: 25px auto 0;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            gap: 15px;
+
+            padding: 15px;
+
+            color: #d45b91;
+
+            text-align: center;
+        }
+
+        .library-title h2 {
+            font-size: 24px;
+            letter-spacing: 2px;
+        }
+
+        .library-title span {
+            font-size: 22px;
+        }
+
+
+        /* 📚 BIBLIOTHÈQUE */
+
+        .library {
+            max-width: 1100px;
+
+            margin: 0 auto 25px;
+
+            padding: 40px 25px 60px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+
+            gap: 30px;
+
+            background: rgba(255, 255, 255, 0.92);
+
+            border: 4px solid #f08ab5;
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 0 0 8px #ffd1e2,
+                0 0 0 11px #f3a0c2,
+                0 12px 30px rgba(170, 70, 120, 0.18);
+        }
+
+
+        /* 📖 LIVRES */
+
+        .book {
+            background: #fff7fb;
+
+            border-radius: 22px;
+
+            padding: 15px;
+
+            text-align: center;
+
+            box-shadow:
+                0 8px 20px rgba(170, 70, 120, 0.15);
+
+            transition: 0.3s;
+        }
+
+        .book:hover {
+            transform:
+                translateY(-8px)
+                rotate(-1deg);
+        }
+
+
+        /* 🖼️ COUVERTURES */
+
+        .book-cover {
+            height: 240px;
+
+            border-radius: 15px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+            align-items: center;
+
+            padding: 15px;
+            margin-bottom: 15px;
+
+            box-shadow:
+                inset 0 0 20px rgba(255,255,255,0.3);
+        }
+
+        .book-cover span {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .book-cover strong {
+            font-size: 22px;
+
+            line-height: 1.1;
+            letter-spacing: 1px;
+
+            text-align: center;
+        }
+
+        .book-cover small {
+            margin-top: 12px;
+            font-size: 12px;
+        }
+
+
+        /* 🖤 DARK ROMANCE */
+
+        .dark {
+            background:
+                linear-gradient(
+                    145deg,
+                    #c45b89,
+                    #e98ab5
+                );
+
+            color: white;
+        }
+
+
+        /* 💕 NEW ROMANCE */
+
+        .pink {
+            background:
+                linear-gradient(
+                    145deg,
+                    #ffb6d5,
+                    #ff80b4
+                );
+
+            color: white;
+        }
+
+
+        /* 🔎 THRILLER */
+
+        .thriller {
+            background:
+                linear-gradient(
+                    145deg,
+                    #c9789e,
+                    #eda9c7
+                );
+
+            color: white;
+        }
+
+
+        /* 📚 INFORMATIONS */
+
+        .book h3 {
+            color: #a33d6a;
+
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .book p {
+            color: #a26482;
+
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+
+        /* 💗 BOUTONS */
+
+        .read-button {
+            display: inline-block;
+
+            text-decoration: none;
+
+            background: #f08ab5;
+            color: white;
+
+            padding: 9px 18px;
+
+            border-radius: 25px;
+
+            font-size: 13px;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 4px 10px rgba(200, 70, 130, 0.18);
+        }
+
+        .read-button:hover {
+            background: #d96b9c;
+
+            transform: scale(1.05);
+        }
+
+
+        /* 🌸 FOOTER */
+
+        footer {
+            width: 100%;
+
+            text-align: center;
+
+            background: #ffb6d5;
+
+            color: #8f4566;
+
+            padding: 25px;
+
+            font-size: 14px;
+        }
+
+
+        /* 📱 TÉLÉPHONE */
+
+        @media (max-width: 500px) {
+
+            header h1 {
+                font-size: 34px;
+            }
+
+            .library {
+                grid-template-columns:
+                    repeat(2, 1fr);
+
+                gap: 15px;
+
+                padding:
+                    20px 12px 50px;
+            }
+
+            .book {
+                padding: 10px;
+            }
+
+            .book-cover {
+                height: 210px;
+            }
+
+            .book-cover strong {
+                font-size: 17px;
+            }
+
+            .book h3 {
+                font-size: 16px;
+            }
+
+            .book p {
+                font-size: 12px;
+            }
+
+            .library-title h2 {
+                font-size: 19px;
+            }
+
+            footer {
+                width: 100%;
+            }
+
+        }
+/* 📚 MA PAL */
+
+.pal-section {
+    max-width: 900px;
+    margin: 25px auto;
+    padding: 30px 25px;
+    text-align: center;
+
+    background: rgba(255, 247, 251, 0.95);
+
+    border: 3px solid #f08ab5;
+    border-radius: 25px;
+
+    box-shadow:
+        0 0 0 6px #ffd1e2,
+        0 8px 25px rgba(170, 70, 120, 0.15);
+}
+
+.pal-section h2 {
+    color: #d45b91;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.pal-section p {
+    color: #9b5c7c;
+    margin-bottom: 20px;
+}
+
+.pal-form {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pal-form input {
+    width: 250px;
+    padding: 11px 15px;
+
+    border: 2px solid #f3b1cc;
+    border-radius: 25px;
+
+    outline: none;
+
+    font-family: Georgia, serif;
+}
+
+.pal-form input:focus {
+    border-color: #f08ab5;
+}
+
+.pal-form button {
+    border: none;
+
+    background: #f08ab5;
+    color: white;
+
+    padding: 11px 20px;
+
+    border-radius: 25px;
+
+    font-family: Georgia, serif;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.pal-form button:hover {
+    background: #d96b9c;
+    transform: scale(1.05);
+}
+
+#palBooks {
+    margin-top: 25px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(160px, 1fr));
+
+    gap: 15px;
+}
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- 🎀 STICKERS -->
+
+    <div class="sticker one">🌹</div>
+    <div class="sticker two">🌹</div>
+    <div class="sticker three">🎀</div>
+    <div class="sticker four">🎀</div>
+
+
+    <!-- 🌸 HEADER -->
+
+    <header>
+
+        <h1>🎀 Rosebound 🎀</h1>
+
+        <p>
+            Your little pink corner of books ♡
+        </p>
+
+    </header>
+
+
+    <!-- 💗 NAVIGATION -->
+
+    <nav>
+
+        <a href="#">🏠 Accueil</a>
+
+        <a href="#">🖤 Dark Romance</a>
+
+        <a href="#">💕 New Romance</a>
+
+        <a href="#">🔎 Thrillers</a>
+
+        <a href="#">⭐ Favoris</a>
+        <a href="#ma-pal">📚 Ma PAL</a>
+
+    </nav>
+
+
+    <!-- 🌷 INTRO -->
+
+    <section class="intro">
+
+        <h2>
+            ✨ Bienvenue dans Rosebound Library 🌸
+        </h2>
+
+        <p>
+            Une petite bibliothèque remplie d'histoires,
+            de secrets, de romance et de chaos. 🎀📚
+        </p>
+
+    </section><!-- 📚 MA PAL -->
+
+<section id="ma-pal" class="pal-section">
+
+    <h2>📚 Ma PAL 🎀</h2>
+
+    <p>
+        Ajoute ici les livres que tu veux lire. 🩷
+    </p>
+
+    <div class="pal-form">
+
+    <input
+        type="text"
+        id="bookTitle"
+        placeholder="Nom du livre..."
+    >
+
+    <input
+        type="text"
+        id="bookAuthor"
+        placeholder="Auteur..."
+    >
+
+    <select id="bookGenre">
+
+        <option value="">
+            📚 Choisir un genre
+        </option>
+
+        <option value="Dark Romance">
+            🖤 Dark Romance
+        </option>
+
+        <option value="New Romance">
+            💕 New Romance
+        </option>
+
+        <option value="Thriller">
+            🔎 Thriller
+        </option>
+
+        <option value="Fantasy">
+            ✨ Fantasy
+        </option>
+
+        <option value="Autre">
+            📖 Autre
+        </option>
+
+    </select>
+
+    <button onclick="addBook()">
+        ➕ Ajouter
+    </button>
+
+</div>
+
+    <div id="palBooks"></div>
+
+</section>
+
+
+    <!-- 🎀 TITRE DE LA BIBLIOTHÈQUE -->
+
+    <div class="library-title">
+
+        <span>🎀</span>
+
+        <h2>
+            THE ROSEBOUND LIBRARY
+        </h2>
+
+        <span>🎀</span>
+
+    </div>
+
+
+    <!-- 📚 BIBLIOTHÈQUE -->
+
+    <main class="library">
+
+
+        <!-- 🖤 LIVRE 1 -->
+
+        <div class="book">
+
+            <div class="book-cover dark">
+
+                <span>🖤</span>
+
+                <strong>
+                    THE<br>
+                    DEVIL'S<br>
+                    SONS
+                </strong>
+
+                <small>
+                    Dark Romance
+                </small>
+
+            </div>
+
+            <h3>
+                The Devil's Sons
+            </h3>
+
+            <p>
+                Dark Romance 🖤 · Tome 1
+            </p>
+
+            <a href="#" class="read-button">
+                Découvrir 🖤
+            </a>
+
+        </div>
+
+
+        <!-- 🖤 LIVRE 2 -->
+
+        <div class="book">
+
+            <div class="book-cover dark">
+
+                <span>🖤</span>
+
+                <strong>
+                    CAPTIVE
+                </strong>
+
+                <small>
+                    Sarah Rivens
+                </small>
+
+            </div>
+
+            <h3>
+                Captive
+            </h3>
+
+            <p>
+                Dark Romance 🖤 · Tome 1
+            </p>
+
+            <a href="#" class="read-button">
+                Découvrir 🖤
+            </a>
+
+        </div>
+
+
+        <!-- 💕 LIVRE 3 -->
+
+        <div class="book">
+
+            <div class="book-cover pink">
+
+                <span>🌸</span>
+
+                <strong>
+                    IT ENDS<br>
+                    WITH US
+                </strong>
+
+                <small>
+                    Colleen Hoover
+                </small>
+
+            </div>
+
+            <h3>
+                It Ends with Us
+            </h3>
+
+            <p>
+                New Romance 💕
+            </p>
+
+            <a href="#" class="read-button">
+                Découvrir 💗
+            </a>
+
+        </div>
+
+
+        <!-- 🔎 LIVRE 4 -->
+
+        <div class="book">
+
+            <div class="book-cover thriller">
+
+                <span>🔎</span>
+
+                <strong>
+                    LA FEMME<br>
+                    DE MÉNAGE
+                </strong>
+
+                <small>
+                    Freida McFadden
+                </small>
+
+            </div>
+
+            <h3>
+                La Femme de ménage
+            </h3>
+
+            <p>
+                Thriller 🔎 · Tome 1
+            </p>
+
+            <a href="#" class="read-button">
+                Découvrir 🔎
+            </a>
+
+        </div>
+
+
+    </main>
+    
+    
+
+
+    <!-- 🌸 FOOTER -->
+
+    <footer>
+
+        Made with 💗, books 📚 &
+        a little bit of chaos 🎀
+
+    </footer>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
